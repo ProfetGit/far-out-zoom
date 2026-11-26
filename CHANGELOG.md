@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.11
+
+- Minecraft 1.21.11 Forge no longer logs "Couldn't load mod:far_out_zoom pack metadata". The 1.21.11 Forge file declared a pack format the game rejects. Other versions and loaders are unchanged.
+
 ## 0.2.10
 
 - Fixed the rangefinder under water: it named the water around you instead of the block or mob you were zooming in on. It now looks through the water you are in (also lava).
