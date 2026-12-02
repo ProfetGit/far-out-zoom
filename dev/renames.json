@@ -24,5 +24,21 @@
     "to": "new ResourceLocation($1)",
     "when": "<1.21",
     "groups": "1"
+  },
+  {
+    "from": "GuiGraphics",
+    "to": "GuiGraphicsExtractor",
+    "when": ">=26.1 <26.2"
+  },
+  {
+    "regex": "\"render(Crosshair|CameraOverlays|SpyglassOverlay)\"",
+    "to": "\"extract$1\"",
+    "when": ">=26.1 <26.2",
+    "groups": "1"
+  },
+  {
+    "regex": "renderer\\.state\\.LevelRenderState",
+    "to": "renderer.state.level.LevelRenderState",
+    "when": ">=26.1 <26.2"
   }
 ]

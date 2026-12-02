@@ -132,6 +132,7 @@ public final class Director {
             case "sens", "hotbar", "controls" -> 40;
             case "screen", "toggle", "hybrid" -> 80;
             case "overlays" -> 150;
+            case "ui" -> UI_LENGTH;
             case "rebind" -> 120;
             case "show" -> 200;
             case "horizon" -> 700;
@@ -276,16 +277,17 @@ public final class Director {
                 if (t == 90) Config.get().overlay = Config.Overlay.NONE;
                 if (t == 105) {
                     try {
-                        io.github.profetgit.farout.client.Compat.setScreen(mc, new io.github.profetgit.farout.client.ZoomConfigScreen(null));
+                        io.github.profetgit.farout.client.Compat.setScreen(mc, io.github.profetgit.farout.client.ZoomSettings.screen(null));
                         settingsError = "";
                     } catch (Throwable e) {
                         settingsError = e.toString();
                     }
                 }
-                if (t == 125) check("settings_screen", settingsError.isEmpty() && io.github.profetgit.farout.client.Compat.screen(mc) instanceof io.github.profetgit.farout.client.ZoomConfigScreen,
+                if (t == 125) check("settings_screen", settingsError.isEmpty() && io.github.profetgit.profetsettings.ProfetSettings.isScreen(io.github.profetgit.farout.client.Compat.screen(mc)),
                     settingsError.isEmpty() ? "the settings screen builds and stays open" : settingsError);
                 if (t == 130) io.github.profetgit.farout.client.Compat.setScreen(mc, null);
             }
+            case "ui" -> uiStep(mc, t);
             case "rebind" -> {
                 // what a player does in Controls: the zoom key moved to G, Toggle mode; then press, scroll, press again
                 var g = com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard.g");
@@ -414,11 +416,56 @@ public final class Director {
     }
 
     static double fov(Minecraft mc) {
-        //? if >=26.2 {
+        //? if >=26.1 {
         return io.github.profetgit.farout.client.Compat.camera(mc).getFov();
         //?} else {
         /*return ((io.github.profetgit.farout.mixin.client.GameRendererDemoMixin) mc.gameRenderer).farout$fov(io.github.profetgit.farout.client.Compat.camera(mc), io.github.profetgit.farout.client.Compat.partial(mc), true);
         *///?}
+    }
+
+    // settings previews: one step per 8 ticks, every frame is recorded; timing.txt maps frame to scene tick
+    record UiStep(String row, int ms, java.util.function.Consumer<Config> set) {}
+
+    static final UiStep[] UI = {
+        new UiStep("mode", 300, c -> {}), new UiStep("mode", 900, c -> {}), new UiStep("mode", 1400, c -> {}), new UiStep("mode", 2000, c -> {}),
+        new UiStep("mode", 2900, c -> {}), new UiStep("mode", 3600, c -> {}),
+        new UiStep("mode", 2000, c -> c.mode = Config.Mode.TOGGLE), new UiStep("mode", 3100, c -> c.mode = Config.Mode.HYBRID),
+        new UiStep("springy", 800, c -> c.springy = false), new UiStep("zoomSpeed", 800, c -> c.zoomSpeed = 200),
+        new UiStep("overlay", 2200, c -> c.overlay = Config.Overlay.VIGNETTE), new UiStep("overlay", 2200, c -> c.overlay = Config.Overlay.SPYGLASS),
+        new UiStep("scrollZoom", 2200, c -> c.scrollZoom = false), new UiStep("maxZoom", 2200, c -> c.maxZoom = 8),
+        new UiStep("defaultZoom", 1200, c -> c.defaultZoom = 8),
+        new UiStep("farEntities", 2000, c -> {}), new UiStep("farEntities", 2000, c -> c.farEntities = false), new UiStep("clearHaze", 2000, c -> c.clearHaze = false),
+        new UiStep("rangefinder", 2000, c -> c.rangefinder = false), new UiStep("showMagnification", 2000, c -> c.showMagnification = false),
+        new UiStep("relativeSensitivity", 1900, c -> {}), new UiStep("relativeSensitivity", 1900, c -> c.relativeSensitivity = 0),
+        new UiStep("relativeSensitivity", 1900, c -> c.relativeSensitivity = 150),
+    };
+    static final int UI_TICKS = 8;
+    static final int UI_LENGTH = 20 + 8 * 23 + 8;
+
+    static io.github.profetgit.profetsettings.ProfetSettingsScreen hub(Minecraft mc) {
+        return (io.github.profetgit.profetsettings.ProfetSettingsScreen) io.github.profetgit.farout.client.Compat.screen(mc);
+    }
+
+    static void uiStep(Minecraft mc, int t) {
+        if (t == 2) io.github.profetgit.farout.client.Compat.setScreen(mc, io.github.profetgit.farout.client.ZoomSettings.screen(null));
+        int i = (t - 20) / UI_TICKS, k = (t - 20) % UI_TICKS;
+        if (i < 0 || i >= UI.length) return;
+        UiStep u = UI[i];
+        if (k == 0) {
+            Config c = Config.get(), d = new Config();
+            c.mode = d.mode; c.defaultZoom = d.defaultZoom; c.maxZoom = d.maxZoom; c.scrollZoom = d.scrollZoom; c.zoomSpeed = d.zoomSpeed; c.springy = d.springy;
+            c.overlay = d.overlay; c.farEntities = d.farEntities; c.clearHaze = d.clearHaze; c.rangefinder = d.rangefinder;
+            c.showMagnification = d.showMagnification; c.relativeSensitivity = d.relativeSensitivity;
+            u.set().accept(c);
+            io.github.profetgit.profetsettings.Preview.debugTime = u.ms();
+            hub(mc).debugRevealRow(u.row());
+        }
+        if (k == 2) {
+            int[] p = hub(mc).debugPoint(u.row(), "mode,overlay".contains(u.row()) || u.row().matches("scrollZoom|springy|farEntities|clearHaze|rangefinder|showMagnification") ? -1f : 0.5f);
+            // Clear haze doesn't exist before 1.21.6
+            if (p != null) hub(mc).debugHover(p[0], p[1]);
+        }
+        if (k == UI_TICKS - 1) System.out.println("[cndemo] ui step " + i + " " + u.row() + " " + u.ms() + " kind " + hub(mc).debugPreviewKind());
     }
 
     static void hold(boolean down) {

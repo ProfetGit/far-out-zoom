@@ -1,7 +1,7 @@
 package io.github.profetgit.farout.platform.forge;
 
 //? forge {
-/*import io.github.profetgit.farout.client.ZoomConfigScreen;
+/*import io.github.profetgit.farout.client.ZoomSettings;
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -12,7 +12,7 @@ final class ForgeClient {
 
     static void register(FMLJavaModLoadingContext context) {
         context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
-            () -> new ConfigScreenHandler.ConfigScreenFactory((mc, parent) -> new ZoomConfigScreen(parent)));
+            () -> new ConfigScreenHandler.ConfigScreenFactory((mc, parent) -> ZoomSettings.screen(parent)));
     }
 }
 *///?}

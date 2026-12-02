@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 /** Test-only invoker for the 1.21.x targets: the field of view the frame is drawn with. */
 @Mixin(net.minecraft.client.renderer.GameRenderer.class)
 public interface GameRendererDemoMixin {
-    //? if >=1.21.2 <26.2 {
+    //? if >=1.21.2 <26.1 {
     /*@org.spongepowered.asm.mixin.gen.Invoker("getFov")
     float farout$fov(net.minecraft.client.Camera camera, float partial, boolean world);
     *///?}

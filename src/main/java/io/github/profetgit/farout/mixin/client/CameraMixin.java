@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** The zoom narrows the world's field of view (the hand keeps its own). */
-//? if >=26.2 {
+//? if >=26.1 {
 @Mixin(Camera.class)
 //?} else {
 /*@Mixin(net.minecraft.client.renderer.GameRenderer.class)
@@ -29,7 +29,7 @@ public abstract class CameraMixin {
     private float oldFov;
     *///?}
 
-    //? if >=26.2 {
+    //? if >=26.1 {
     @Inject(method = "calculateFov", at = @At("RETURN"), cancellable = true)
     private void farout$zoom(float partial, CallbackInfoReturnable<Float> cir) {
         if (!Zoom.zoomed()) return;

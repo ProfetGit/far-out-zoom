@@ -55,7 +55,7 @@ public final class Zoom {
             if (!noticeChecked) notice(mc, c);
         }
         while (Keys.SETTINGS.consumeClick()) {
-            if (Compat.screen(mc) == null) Compat.setScreen(mc, new ZoomConfigScreen(null));
+            if (Compat.screen(mc) == null) Compat.setScreen(mc, ZoomSettings.screen(null));
         }
         step(dt, c);
     }
@@ -133,7 +133,13 @@ public final class Zoom {
     }
 
     static void step(double dt, Config c) {
-        double target = active ? Math.log(level) : 0;
+        double[] r = spring(u, v, active ? Math.log(level) : 0, dt, active, c);
+        u = r[0];
+        v = r[1];
+    }
+
+    /** The magnification spring in log space: {u, v} after dt seconds. Pure, so the settings previews play the same motion. */
+    public static double[] spring(double u, double v, double target, double dt, boolean active, Config c) {
         double speed = c.zoomSpeed / 100.0;
         double w = (active ? 15 : 22) * speed;
         double zeta = c.springy ? (active ? 0.7 : 0.9) : 1.0;
@@ -150,6 +156,7 @@ public final class Zoom {
             }
         }
         if (!active && u < 1e-4 && Math.abs(v) < 1e-3) u = v = 0;
+        return new double[] {u, v};
     }
 
     /** The scroll wheel while zoomed; true when it was used for the zoom. */

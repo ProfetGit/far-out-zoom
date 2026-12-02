@@ -15,6 +15,7 @@ public abstract class MinecraftMixin {
     @Inject(method = "<init>", at = @At("TAIL"))
     private void farout$boot(CallbackInfo ci) {
         Config.load(((Minecraft) (Object) this).gameDirectory.toPath());
+        io.github.profetgit.farout.client.ZoomSettings.register();
     }
 
     /** The zoom moves on real time, once per frame, before the camera is set up. */

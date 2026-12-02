@@ -90,7 +90,7 @@ public final class Compat {
     }
 
     public static void centered(/*$ gfx*/ GuiGraphicsExtractor /**/ g, Font font, String text, int x, int y, int color) {
-        //? if >=26.2 {
+        //? if >=26.1 {
         g.centeredText(font, text, x, y, color);
         //?} else {
         /*g.drawCenteredString(font, text, x, y, color);

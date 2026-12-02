@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- New settings screen: the shared Profet settings screen replaces the plain options page, on every version and loader. Options are grouped (Zoom, Aim, Seeing far), searchable, with a reset arrow on each changed option and four Quick setups (Simple, Default, Scout, Spyglass). It opens from Mod Menu, the NeoForge/Forge config button or the settings key, and has a Report bug button.
+- Live previews: hovering an option plays the zoom with your settings (zoom key modes, scroll, speed, springy zoom, overlays, far mobs, haze, rangefinder, zoomed sensitivity). An option that is off shows what vanilla does.
+- Now also runs on Minecraft 26.1.2 (Fabric, Quilt, NeoForge, Forge).
+- Your settings file is unchanged: the same options keep their values.
+
 ## 0.2.11
 
 - Minecraft 1.21.11 Forge no longer logs "Couldn't load mod:far_out_zoom pack metadata". The 1.21.11 Forge file declared a pack format the game rejects. Other versions and loaders are unchanged.

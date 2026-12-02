@@ -73,3 +73,12 @@ tasks.test {
     useJUnitPlatform()
     systemProperty("cn.root", rootProject.projectDir.absolutePath)
 }
+
+// 26.1.2 is older than the 26.2 names the sources use: dev/renames.json + renames-common.json entries for "<26.2"
+if (mc == "26.1.2") {
+    extra["mcVersion"] = mc
+    apply(from = rootProject.file("../../tools/Backport/renames.gradle.kts"))
+}
+
+// The shared Profet settings screen, nested in the jar (tools/ProfetSettings/STATUS.md)
+apply(from = rootProject.file("../../tools/ProfetSettings/mod/consumer.gradle.kts"))

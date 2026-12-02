@@ -2,7 +2,7 @@ package io.github.profetgit.farout.platform.neoforge;
 
 //? neoforge {
 /*import io.github.profetgit.farout.FarOut;
-import io.github.profetgit.farout.client.ZoomConfigScreen;
+import io.github.profetgit.farout.client.ZoomSettings;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -13,7 +13,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 public final class NeoForgeEntry {
     public NeoForgeEntry(ModContainer container) {
         FarOut.init("neoforge");
-        container.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> new ZoomConfigScreen(parent));
+        container.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> ZoomSettings.screen(parent));
     }
 }
 *///?}
