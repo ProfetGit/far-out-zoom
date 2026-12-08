@@ -185,7 +185,11 @@ public final class Zoom {
     static void play(Minecraft mc, SoundEvent sound, float pitch, float volume) {
         Config c = Config.get();
         if (!c.sounds || c.soundVolume <= 0) return;
+        //? if <26.4 {
         mc.getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, volume * c.soundVolume / 100F));
+        //?} else {
+        /*mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound), pitch, volume * c.soundVolume / 100F));
+        *///?}
     }
 
     /** Vanilla's Save Hotbar Activator is also on C by default: say once that zooming wins while they share a key. */
