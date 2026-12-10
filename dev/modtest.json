@@ -158,9 +158,7 @@
       "jobs": [
         {
           "mc": [
-            "26.3",
-            "26.2",
-            "26.1.2"
+            "26.4"
           ],
           "loader": [
             "fabric",
@@ -171,7 +169,6 @@
         },
         {
           "mc": [
-            "1.21.11",
             "1.21.1",
             "1.20.1"
           ],
@@ -180,7 +177,6 @@
         },
         {
           "mc": [
-            "1.21.11",
             "1.21.1",
             "1.20.1"
           ],
@@ -190,30 +186,6 @@
             "quilt"
           ],
           "scenes": "smoke"
-        },
-        {
-          "mc": "26.3",
-          "loader": "fabric",
-          "scenes": "all",
-          "addons": [
-            "profile"
-          ]
-        },
-        {
-          "mc": "26.3",
-          "loader": "fabric",
-          "scenes": "all",
-          "addons": [
-            "shaders"
-          ]
-        },
-        {
-          "mc": "26.2",
-          "loader": "fabric",
-          "scenes": "horizon",
-          "addons": [
-            "dh"
-          ]
         }
       ]
     }

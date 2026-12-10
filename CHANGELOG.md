@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-12-10
+
+- Now runs on Minecraft 26.4 (Fabric, NeoForge, Forge).
+- No more crash report card on the title screen. The Report bug button in the settings screen stays.
+
 ## 0.3.0
 
 - New settings screen: the shared Profet settings screen replaces the plain options page, on every version and loader. Options are grouped (Zoom, Aim, Seeing far), searchable, with a reset arrow on each changed option and four Quick setups (Simple, Default, Scout, Spyglass). It opens from Mod Menu, the NeoForge/Forge config button or the settings key, and has a Report bug button.
