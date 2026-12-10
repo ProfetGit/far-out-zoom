@@ -137,7 +137,9 @@ public final class Compat {
 
     public static void vignette(/*$ gfx*/ GuiGraphicsExtractor /**/ g, net.minecraft.resources./*$ id*/ Identifier /**/ texture, float s) {
         int w = g.guiWidth(), h = g.guiHeight();
-        //? if >=1.21.6 {
+        //? if >=26.4 {
+        /*g.blit(net.minecraft.client.gui.GuiPipeline.VIGNETTE, texture, 0, 0, 0, 0, w, h, w, h, net.minecraft.util.ARGB.colorFromFloat(1, s, s, s));
+        *///?} else if >=1.21.6 {
         g.blit(net.minecraft.client.renderer.RenderPipelines.VIGNETTE, texture, 0, 0, 0, 0, w, h, w, h, net.minecraft.util.ARGB.colorFromFloat(1, s, s, s));
         //?} else if >=1.21.2 {
         /*g.blit(net.minecraft.client.renderer.RenderType::vignette, texture, 0, 0, 0, 0, w, h, w, h, net.minecraft.util.ARGB.colorFromFloat(1, s, s, s));
