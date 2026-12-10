@@ -21,7 +21,18 @@ public abstract class HudMixin {
     private Minecraft minecraft;
 
     /** With the crosshair, so it hides with the HUD. NeoForge draws the HUD as layers, so this hooks the crosshair itself. */
-    //? if >=1.21 {
+    //? if >=26.4 {
+    /*// 26.4 dropped the DeltaTracker parameter from both methods: a handler that still asks for it fails to apply
+    @Inject(method = "extractCrosshair", at = @At("RETURN"))
+    private void farout$text(GuiGraphicsExtractor g, CallbackInfo ci) {
+        ZoomHud.text(g, minecraft);
+    }
+
+    @Inject(method = "extractCameraOverlays", at = @At("TAIL"))
+    private void farout$overlay(GuiGraphicsExtractor g, CallbackInfo ci) {
+        ZoomHud.overlay(g, minecraft, (graphics, scale) -> ((HudInvoker) (Object) this).farout$spyglass(graphics, scale));
+    }
+    *///?} else if >=1.21 {
     @Inject(method = /*$ crosshair*/ "extractCrosshair" /**/, at = @At("RETURN"))
     private void farout$text(/*$ gfx*/ GuiGraphicsExtractor /**/ g, DeltaTracker delta, CallbackInfo ci) {
         ZoomHud.text(g, minecraft);
