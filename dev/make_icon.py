@@ -7,7 +7,7 @@ a layer with depth p shows the world point TW + (pixel - tc) / m^p, with m on th
 The gag (3.2 s, 60 fps, 192 frames): a tiny creeper on a far hill; the scope breathes and springs in, the creeper fills the
 glass, notices ("!"), hisses (two flashes), the view panics back out, far away it goes off as a harmless boom, a new one pops up.
 
-  python3 dev/make_icon.py            icon-animated.webp (256 px), icon-512.png, the jar icon, sheet.png
+  python3 dev/make_icon.py            icon-animated.webp (512 px, CurseForge wants 400 or more), icon-512.png, the jar icon, sheet.png
   python3 dev/make_icon.py --still    only the two key stills (still.png), for a quick look
 
 Sprites: dev/icon/draw_sprites.lua, draw_polish.lua. Outputs in dev/icon/out/."""
@@ -244,8 +244,8 @@ def main():
             sheet.paste(p.resize((s, s), Image.LANCZOS), (20 + i * 120, 395))
         sheet.save(OUT / "still.png")
         return
-    frames = [compose(*frame(f), 256) for f in range(FRAMES)]
-    seam = compose(*frame(FRAMES), 256) if len(LNM) > FRAMES else frames[0]
+    frames = [compose(*frame(f), 512) for f in range(FRAMES)]
+    seam = compose(*frame(FRAMES), 512) if len(LNM) > FRAMES else frames[0]
     print("seam", "clean" if np.array_equal(np.array(seam), np.array(frames[0])) else "differs")
     frames[0].save(OUT / "icon-animated.webp", save_all=True, append_images=frames[1:], duration=[17, 17, 16] * (FRAMES // 3), loop=0, lossless=True, quality=100, method=4)
     big = compose(*frame(STILL_FRAME), 512)
