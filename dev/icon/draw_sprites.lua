@@ -62,7 +62,7 @@ PA.sprite_from_grid(OUT .. "boom", {
 }, { W = "#FFF7D6", Y = "#FFD45C", O = "#FF9A2E", R = "#D9621E" })
 
 -- backgrounds: flat plum, 64x64 (icon) and 192x64 (banner, a few twinkles)
-local PLUM = "#4A2045"
+local PLUM = "#5F2C62"
 local function flat(name, w, h, dots)
   local px = {}
   for y = 0, h - 1 do for x = 0, w - 1 do px[PA.key(x, y)] = PLUM end end
@@ -73,15 +73,15 @@ flat("bg_flat", 64, 64)
 local dots = {}
 for n, p in ipairs({ { 9, 8 }, { 27, 17 }, { 44, 6 }, { 61, 12 }, { 80, 5 }, { 96, 9 }, { 104, 21 }, { 118, 4 }, { 131, 14 }, { 150, 7 },
   { 163, 18 }, { 176, 5 }, { 186, 12 }, { 14, 52 }, { 38, 58 }, { 60, 49 }, { 183, 55 }, { 170, 46 } }) do
-  dots[#dots + 1] = { p[1], p[2], n % 3 == 0 and "#9A5A8E" or "#6A3462" }
+  dots[#dots + 1] = { p[1], p[2], n % 3 == 0 and "#B070AE" or "#7E4482" }
 end
 flat("banner_bg", 192, 64, dots)
 
 -- lettering: FAR OUT in sunset bands, ZOOM in the scope's sky blues (a 70s "far out" glow), plum extrude, tagline
 local SUNSET = { "#FFF3B0", "#FFE066", "#FFE066", "#FFC24D", "#FFA640", "#FFA640", "#FF8A3D", "#FF6B4A", "#F2555A", "#F2555A" }
-PA.title_sprite(OUT .. "banner_title", "FAR OUT", { bands = SUNSET, extrude = { "#2E1029", "#200A1C" }, outline = "#16060F" })
+PA.title_sprite(OUT .. "banner_title", "FAR OUT", { bands = SUNSET, extrude = { "#3A1640", "#280E2E" }, outline = "#16060F" })
 local SKY = { "#F2FAFF", "#CBE9FF", "#CBE9FF", "#A3D6F8", "#A3D6F8", "#7EC3F2", "#7EC3F2", "#5FAFE8", "#4A98D6", "#4A98D6" }
-PA.title_sprite(OUT .. "banner_title_zoom", "ZOOM", { bands = SKY, extrude = { "#2E1029", "#200A1C" }, outline = "#16060F" })
+PA.title_sprite(OUT .. "banner_title_zoom", "ZOOM", { bands = SKY, extrude = { "#3A1640", "#280E2E" }, outline = "#16060F" })
 PA.SMALL[","] = {"..","..","..","..",".#",".#","#."}   -- a taller comma, the kit one reads as a full stop at x6
 PA.label_sprite(OUT .. "banner_tagline", "THE HORIZON, UP CLOSE.", function(i) return i > 13 and "#FFC24D" or "#FFFFFF" end, "#16060F")
 

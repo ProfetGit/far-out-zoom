@@ -114,7 +114,7 @@
     "quick": {
       "jobs": [
         {
-          "mc": "26.3",
+          "mc": "26.4.1",
           "loader": "fabric",
           "scenes": "smoke"
         }
@@ -158,7 +158,8 @@
       "jobs": [
         {
           "mc": [
-            "26.4"
+            "26.4.1",
+            "26.3"
           ],
           "loader": [
             "fabric",
@@ -187,6 +188,13 @@
           ],
           "scenes": "smoke"
         }
+      ]
+    }
+  },
+  "select": {
+    "scenes": {
+      "*/far_out_zoom/icon.png": [
+        "screen"
       ]
     }
   }

@@ -1,0 +1,47 @@
+{
+  "name": "Far Out Zoom",
+  "repo": "far-out-zoom",
+  "promo_page": "far_out_zoom",
+  "bisect": "Pp2BN",
+  "theme": {
+    "ink": "#16060F", "panel": "#5F2C62", "panel_hi": "#7E4180", "panel_lo": "#46204A",
+    "headline": ["#FFF3B0", "#FFE066", "#FFE066", "#FFC24D", "#FFA640", "#FFA640", "#FF8A3D", "#FF6B4A", "#F2555A", "#F2555A"]
+  },
+  "tags": {
+    "rows": [["FABRIC", "QUILT", "FORGE", "NEOFORGE"], ["1.20.1", "1.21.1", "1.21.11", "26.1.2", "26.2", "26.3", "26.4.X"]],
+    "alt": "Fabric, Quilt, Forge and NeoForge. Minecraft 1.20.1, 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4.x."
+  },
+  "clips": [
+    {"id": "hero", "take": "media/Showcase/out/fop_hero/fop_hero.mp4", "start": 2.1, "end": 6.3, "crop": [1920, 1080, 0, 0],
+     "title": "HOLD C TO ZOOM", "sub": "LET GO AND YOU ARE BACK", "alt": "Hold C and a creeper beside a house on the far shore springs into view. Let go and you are back.",
+     "inputs": {"keys": ["C"], "down": {"C": [[2.6, 5.4]]}}},
+    {"id": "scroll", "take": "media/Showcase/out/fop_scroll/fop_scroll.mp4", "start": 0.5, "end": 7.0, "crop": [1920, 1080, 0, 0],
+     "title": "SCROLL TO GET CLOSER", "sub": "ALL THE WAY UP TO 64X", "alt": "Scroll while zoomed to get closer, all the way up to 64x: a speck on the far shore turns into a creeper.",
+     "inputs": {"keys": ["C"], "mouse": true, "down": {"C": [[1.0, 6.2]]},
+                "mouse_down": {"middle": [[1.8, 1.94], [2.12, 2.26], [2.44, 2.58], [2.76, 2.9], [3.08, 3.22], [3.4, 3.54], [3.72, 3.86], [4.04, 4.18]]}}},
+    {"id": "far", "take": "media/Showcase/out/fop_far/fop_far.mp4", "start": 2.1, "end": 6.4, "crop": [1920, 1080, 0, 0],
+     "title": "FAR MOBS STAY VISIBLE", "sub": "LEFT: SWITCHED OFF. RIGHT: ON.", "alt": "The same far shore twice: empty with the option off, with a pig, a cow, a sheep and a creeper with it on.",
+     "inputs": {"keys": ["C"], "down": {"C": [[2.6, 5.6]]}}},
+    {"id": "range", "take": "media/Showcase/out/fop_range/fop_range.mp4", "start": 2.6, "end": 8.4, "crop": [1280, 720, 320, 180],
+     "title": "SEE HOW FAR IT IS", "sub": "NAME AND DISTANCE OF WHAT YOU AIM AT", "alt": "The name and distance of whatever the crosshair is on: a creeper, a golem, a pig, a cow.",
+     "inputs": {"keys": ["C"], "down": {"C": [[0, 8.9]]}}}
+  ],
+  "strips": {
+    "facts": {"cols": [["WORKS ON ANY SERVER", "NO SERVER MOD NEEDED"], ["STEADY AIM", "AT EVERY ZOOM LEVEL"], ["SODIUM AND IRIS", "SHADERS WORK TOO"]],
+              "alt": "Works on any server, no server mod needed. Steady aim at every zoom level. Works with Sodium, Iris and shaders."}
+  },
+  "settings": {
+    "shot": "settings-screen.png", "crop": [80, 70, 1840, 1006],
+    "title": "MAKE IT YOUR ZOOM", "sub": "HOVER AN OPTION AND WATCH IT PLAY.",
+    "alt": "The settings screen: hover an option and a live preview plays the zoom with your settings."
+  },
+  "install": [
+    "**Install:** put the jar in the **mods** folder. No other mods needed.",
+    "Use one zoom mod at a time, or they fight over the key.",
+    "[Full guide]({github}/docs/guide.md)"
+  ],
+  "license": "Free to use anywhere. Modpacks: credit Profet and link here. No re-uploading or selling.",
+  "layout": ["tags", "clip:hero", "title:Features", "clip:scroll", "clip:far", "clip:range", "strip:facts",
+             "title:Settings", "settings", "install", "title:More from Profet", "promo",
+             "title:Support", "support", "title:License", "license", "divider"]
+}

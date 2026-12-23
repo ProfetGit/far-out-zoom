@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 — 2026-12-23
+
+- Now runs on Minecraft 26.4.1 (Fabric, NeoForge, Forge).
+- New, crisper icon.
+- On Minecraft 26.3 this also brings the change from 0.3.1: no more crash report card on the title screen.
+
 ## 0.3.1 — 2026-12-10
 
 - Now runs on Minecraft 26.4 (Fabric, NeoForge, Forge).
