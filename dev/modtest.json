@@ -192,7 +192,13 @@
     }
   },
   "select": {
+    "test": ["*/demo/*"],
     "scenes": {
+      "lib:profet_settings/*": ["ui", "overlays"],
+      "src/main/resources/assets/far_out_zoom/lang/*": ["ui", "overlays", "controls"],
+      "src/main/java/**/client/ZoomSettings.java": ["ui", "overlays"],
+      "src/main/java/**/client/ZoomScenes.java": ["ui", "overlays"],
+      "src/main/java/**/platform/fabric/ModMenuEntry.java": ["ui", "overlays"],
       "*/far_out_zoom/icon.png": [
         "screen"
       ]
