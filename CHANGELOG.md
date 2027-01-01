@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4 — 2027-01-01
+
+- Fixed a second copy of your hand and held item showing with Punchy Lite and shaders.
+- Fixed the settings screen showing only a blurred game in NeoForge 1.21.1 packs with many on-screen overlays from other mods.
+
 ## 0.3.2 — 2026-12-23
 
 - Now runs on Minecraft 26.4.1 (Fabric, NeoForge, Forge).

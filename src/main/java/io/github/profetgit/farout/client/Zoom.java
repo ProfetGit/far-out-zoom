@@ -35,6 +35,8 @@ public final class Zoom {
     /** Last haze scale the fog used (demo checks). */
     public static float hazeApplied = 1;
     static boolean noticeChecked;
+    /** HandsMixin pushed the pose and HandsBackMixin still has to pop it. */
+    public static boolean handPushed;
 
     private Zoom() {
     }

@@ -13,6 +13,7 @@
     "client.EntityRenderDispatcherDemoMixin",
     "client.GameRendererDemoMixin",
     "client.GameRendererMixin",
+    "client.HandsBackMixin",
     "client.HandsMixin",
     "client.HudInvoker",
     "client.HudMixin",
